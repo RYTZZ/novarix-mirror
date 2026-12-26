@@ -1,9 +1,17 @@
 # NOVARIX Mirror
 
-Open-source AirPlay receiver for Windows, by NOVARIX Technologies, Inc. Apache-2.0.
+**Innovating Beyond Boundaries.**  
+Open-source Windows AirPlay receiver foundation built by **NOVARIX Technologies, Inc.** under the Apache License 2.0.
 
-Status: v0.1.0 foundation. No discovery or mirroring yet.
+## Build & Test
+```powershell
+.\scripts\setup.ps1
+.\scripts\build.ps1
+.\scripts\package.ps1
+```
 
-Build (Developer PowerShell): `./scripts/build.ps1`
-
-Run: `artifacts/app/NOVARIX.Mirror.exe`
+## Documentation
+- [OBS Studio Capture Guide](docs/obs-capture.md)
+- [Troubleshooting Guide](docs/troubleshooting.md)
+- [Third-Party Notices](THIRD_PARTY_NOTICES.md)
+- [Security Policy](SECURITY.md)

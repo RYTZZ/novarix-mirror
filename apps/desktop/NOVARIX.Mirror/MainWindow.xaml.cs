@@ -29,6 +29,6 @@ public sealed partial class MainWindow : Window
             "about" => typeof(AboutPage),
             _ => typeof(DashboardPage)
         };
-        ContentFrame.Navigate(pageType, viewModel.Status);
+        ContentFrame.Navigate(pageType, viewModel);
     }
 }

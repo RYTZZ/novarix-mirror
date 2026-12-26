@@ -1,9 +1,40 @@
 <Page x:Class="NOVARIX.Mirror.Views.DashboardPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <StackPanel Padding="24" Spacing="12">
-    <TextBlock Text="Dashboard" Style="{ThemeResource TitleTextBlockStyle}" />
-    <InfoBar x:Name="EngineStatus" IsOpen="True" IsClosable="False" />
-    <TextBlock Text="Receiver is not available yet. Discovery and mirroring are not implemented in this version." TextWrapping="Wrap" />
-  </StackPanel>
+  <ScrollViewer>
+    <StackPanel Padding="24" Spacing="16" MaxWidth="720" HorizontalAlignment="Left">
+      <TextBlock Text="Dashboard" Style="{ThemeResource TitleTextBlockStyle}" />
+      <InfoBar IsOpen="True" IsClosable="False"
+               Severity="{x:Bind ViewModel.EngineSeverity}"
+               Message="{x:Bind ViewModel.EngineMessage}" />
+      <TextBox Header="Receiver name" MaxLength="63"
+               Text="{x:Bind ViewModel.ReceiverName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+               IsEnabled="{x:Bind ViewModel.CanEditSettings, Mode=OneWay}" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <ComboBox Header="Network interface" MinWidth="360"
+                  ItemsSource="{x:Bind ViewModel.Interfaces}"
+                  SelectedItem="{x:Bind ViewModel.SelectedInterface, Mode=TwoWay}"
+                  IsEnabled="{x:Bind ViewModel.CanEditSettings, Mode=OneWay}" />
+        <Button Content="Refresh" VerticalAlignment="Bottom"
+                Click="{x:Bind ViewModel.RefreshInterfaces}"
+                IsEnabled="{x:Bind ViewModel.CanEditSettings, Mode=OneWay}" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="Start receiver" Style="{ThemeResource AccentButtonStyle}"
+                Click="{x:Bind ViewModel.Start}"
+                IsEnabled="{x:Bind ViewModel.CanStart, Mode=OneWay}" />
+        <Button Content="Stop receiver"
+                Click="{x:Bind ViewModel.Stop}"
+                IsEnabled="{x:Bind ViewModel.CanStop, Mode=OneWay}" />
+        <Button Content="Open mirror window"
+                Click="{x:Bind ViewModel.OpenMirrorWindow}" />
+      </StackPanel>
+      <TextBlock Text="{x:Bind ViewModel.ReceiverStatus, Mode=OneWay}" TextWrapping="Wrap" />
+      <TextBlock Text="{x:Bind ViewModel.ConnectionInfo, Mode=OneWay}" TextWrapping="Wrap" />
+      <InfoBar IsOpen="{x:Bind ViewModel.HasError, Mode=OneWay}" IsClosable="False" Severity="Error"
+               Title="Receiver error" Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}" />
+      <InfoBar IsOpen="True" IsClosable="False" Severity="Informational" Title="Discovery only"
+               Message="This version announces the receiver on the local network. Screen mirroring and audio are not implemented, and incoming connections are closed immediately. Windows may ask you to allow NOVARIX Mirror through the firewall on private networks." />
+    </StackPanel>
+  </ScrollViewer>
 </Page>

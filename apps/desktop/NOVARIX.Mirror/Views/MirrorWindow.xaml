@@ -1,0 +1,8 @@
+<Window x:Class="NOVARIX.Mirror.Views.MirrorWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Background="Black" DoubleTapped="Root_DoubleTapped">
+    <TextBlock Text="Waiting for video stream" Foreground="#888888"
+               HorizontalAlignment="Center" VerticalAlignment="Center" />
+  </Grid>
+</Window>

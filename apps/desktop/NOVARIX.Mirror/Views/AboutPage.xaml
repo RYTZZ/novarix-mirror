@@ -3,7 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <StackPanel Padding="24" Spacing="12">
     <TextBlock Text="About NOVARIX Mirror" Style="{ThemeResource TitleTextBlockStyle}" />
-    <TextBlock Text="Version 0.1.0" />
+    <TextBlock Text="Version 1.0.0" />
     <TextBlock Text="NOVARIX Technologies, Inc." />
     <TextBlock Text="Licensed under the Apache License, Version 2.0." TextWrapping="Wrap" />
   </StackPanel>
