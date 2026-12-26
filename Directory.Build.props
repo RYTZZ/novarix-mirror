@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <Company>NOVARIX Technologies, Inc.</Company>
+    <Product>NOVARIX Mirror</Product>
+    <Copyright>Copyright (c) 2026 NOVARIX Technologies, Inc.</Copyright>
+    <Version>0.1.0</Version>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

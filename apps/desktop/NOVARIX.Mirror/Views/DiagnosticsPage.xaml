@@ -1,0 +1,9 @@
+<Page x:Class="NOVARIX.Mirror.Views.DiagnosticsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StackPanel Padding="24" Spacing="12">
+    <TextBlock Text="Diagnostics" Style="{ThemeResource TitleTextBlockStyle}" />
+    <TextBlock x:Name="EngineVersionText" Text="Engine version: -" />
+    <TextBlock Text="Performance metrics and diagnostics export are not implemented in v0.1.0." TextWrapping="Wrap" />
+  </StackPanel>
+</Page>

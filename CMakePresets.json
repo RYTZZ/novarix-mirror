@@ -1,0 +1,6 @@
+{
+  "version": 6,
+  "configurePresets": [{ "name": "x64", "generator": "Visual Studio 17 2022", "binaryDir": "${sourceDir}/build", "architecture": "x64" }],
+  "buildPresets": [{ "name": "release", "configurePreset": "x64", "configuration": "Release" }],
+  "testPresets": [{ "name": "release", "configurePreset": "x64", "configuration": "Release", "output": { "outputOnFailure": true } }]
+}
